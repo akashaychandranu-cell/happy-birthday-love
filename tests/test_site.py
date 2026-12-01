@@ -78,6 +78,10 @@ def run(label, viewport, mobile):
         page.wait_for_timeout(1200)
         r1 = page.evaluate("carRot"); page.wait_for_timeout(800); r2 = page.evaluate("carRot")
         check(f"[{label}] photo ring spins", r2 > r1, f"{r1:.1f} -> {r2:.1f}")
+        try:  # photos can take a few seconds over the internet
+            page.wait_for_function("[...document.querySelectorAll('#carousel img')].filter(i => i.naturalWidth > 0).length === 7", timeout=20000)
+        except Exception:
+            pass
         check(f"[{label}] all 7 photos load", page.evaluate("[...document.querySelectorAll('#carousel img')].filter(i => i.naturalWidth > 0).length") == 7)
         box = page.locator("#carouselWrap").bounding_box()
         cx, cy = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
