@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%238a0f24' d='M50 88 12 50a22 22 0 0 1 38-30 22 22 0 0 1 38 30z'/%3E%3C/svg%3E">
+  <meta name="robots" content="noindex, nofollow, noimageindex">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script type="importmap">{"integrity": {"https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js": "sha384-DiL6M/gG+wmTxmCRZyD1zee6lIhawn5TGvED0FOh7fXcN9B0aZ9dexSF/N6lrZi/", "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.min.js": "sha384-WkkO3GCmgkC3VQWpaV8DqhKJqpzpF9JoByxDmnV8+oTJ7m3DfYEWX1fu1scuS4+s"}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
+  <!-- glow (three.js bloom) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js" integrity="sha384-nhO9toQuMo5osCuA0l+YFpSqscZWxDu251Bnho2gD3kSPv1neEwHg0LyEmrA+mPj" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js" integrity="sha384-mY+ii969jnDCI2HjRHftH2NZVkIO5ZGUkcnGCg3oVJ3kVstWQXwerYWBg+nbUG4R" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js" integrity="sha384-GkidzTYmQg24v13sa3xhBBbvOLbVLO1QxfyKLdOWweQqNqS/iWwUst2T1fER2Xrg" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js" integrity="sha384-2EpLreWSFuZsk4hcSplXLhlHd/wzvDNF907bTGIXSXM0SlhJNzy4YK0DhBFvkFEs" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js" integrity="sha384-I3lsvPeDJYFrEAzn/TA0yhc/SCYKwpyfyq8lKzHYKohu43H9f7xc/Q9ZWgSVUDl3" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js" integrity="sha384-aVQ2QnWkoxhOefDB0YZB64OPVzujvccydpcC7UqMDJUK0ChwA382zOHmrWHGDRRa" crossorigin="anonymous"></script>
+  <!-- page-turning book -->
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" integrity="sha384-L4eWrYFdqQ+LoGA0MMuqLqzV13x7SKkQaqacy4MED8e815dS37tTKlO/6xBEUpZW" crossorigin="anonymous"></script>
+  <!-- full-screen photo viewer -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div id="progress" class="progress hidden" role="img" aria-label="">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <button id="muteBtn" class="mute hidden" aria-label="Mute music"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/></svg></button>
+
+  <!-- 0: Gift -->
+  <section class="stage active" id="stage-gift" role="button" tabindex="0" aria-label="Open the gift">
+    <p class="hint gift-title">A birthday present, sent from far away</p>
+    <p class="hint">Tap the gift to open it</p>
+  </section>
+
+  <!-- 1: Hello -->
+  <section class="stage" id="stage-hello">
+    <div class="hello">
+      <h1 class="title" id="title"></h1>
+      <p class="typed" id="greeting"></p>
+      <button class="btn" id="toCake">Make a wish</button>
+    </div>
+  </section>
+
+  <!-- 2: Cake -->
+  <section class="stage" id="stage-cake">
+    <h2 class="heading" id="cakeTitle">Close your eyes and make a wish</h2>
+    <div class="cake-actions">
+      <button class="btn" id="blowBtn">Blow out the candles</button>
+      <button class="btn hidden" id="toReasons">See why you're special</button>
+    </div>
+  </section>
+
+  <!-- 3: Reasons -->
+  <section class="stage" id="stage-reasons">
+    <div class="reasons">
+      <header class="stage-head">
+        <h2 class="heading">Reasons I love you</h2>
+        <p class="sub">Tap a card to turn it over</p>
+      </header>
+      <div class="cards" id="cards"></div>
+    </div>
+    <button class="btn hidden" id="toMemories">See our photos</button>
+  </section>
+
+  <!-- 4: Memories -->
+  <section class="stage" id="stage-memories">
+    <header class="stage-head">
+      <h2 class="heading">Our photos</h2>
+      <p class="sub">Drag to turn, tap a photo to open it</p>
+    </header>
+    <div class="carousel-wrap" id="carouselWrap">
+      <div class="carousel" id="carousel"></div>
+    </div>
+    <button class="btn" id="toLetter">Open your letter</button>
+  </section>
+
+  <!-- 5: Letter -->
+  <section class="stage" id="stage-letter">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
+      <div class="env-back"></div>
+      <div class="letter" id="letter">
+        <p class="letter-text" id="letterText"></p>
+        <p class="sign" id="sign"></p>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+    </div>
+    <div class="book-wrap hidden" id="bookWrap">
+      <div class="book" id="book"></div>
+    </div>
+    <div class="book-nav hidden" id="bookNav">
+      <button class="nav-btn" id="prevPage" aria-label="Previous page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <span class="page-count" id="pageCount"></span>
+      <button class="nav-btn" id="nextPage" aria-label="Next page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+    <p class="hint" id="envHint">Tap the envelope to open your letter</p>
+    <button class="btn hidden" id="replay">Throw more confetti</button>
+  </section>
+
+  <div id="yt" class="yt-hidden" aria-hidden="true"></div>
+  <script src="app.js"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script type="module">
+    import PhotoSwipeLightbox from "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js";
+    // fetch the viewer now, so the first photo tap opens instantly
+    const pswpCore = import("https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.min.js");
+    // open the photo ring's photos full-screen; swipe between them, pinch to zoom
+    window.openGallery = (items, index) => {
+      const lb = new PhotoSwipeLightbox({
+        dataSource: items, index,
+        bgOpacity: 0.92, showHideAnimationType: "fade",
+        pswpModule: () => pswpCore,
+      });
+      lb.on("uiRegister", () => {
+        lb.pswp.ui.registerElement({
+          name: "caption", order: 9, isButton: false, appendTo: "root",
+          onInit: (el, pswp) => pswp.on("change", () => { el.textContent = pswp.currSlide.data.alt || ""; }),
+        });
+      });
+      lb.init(); lb.loadAndOpen(index);
+    };
+  </script>
+</body>
+</html>

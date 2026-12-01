@@ -1,0 +1,4 @@
+# local-only files
+.claude/
+tests/shots/
+__pycache__/
