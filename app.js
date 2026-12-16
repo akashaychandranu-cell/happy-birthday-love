@@ -26,6 +26,11 @@ const CONFIG = {
     { src: "photos/5.jpg", caption: "My happiness" },
     { src: "photos/6.jpg", caption: "Miles apart, still us" },
     { src: "photos/7.jpg", caption: "Forever mine" },
+    { src: "photos/8.jpg", caption: "Golden hour" },
+    { src: "photos/9.jpg", caption: "Carried away" },
+    { src: "photos/10.jpg", caption: "That smile" },
+    { src: "photos/11.jpg", caption: "My favourite selfie" },
+    { src: "photos/12.jpg", caption: "Just us" },
   ],
 
   letter:
